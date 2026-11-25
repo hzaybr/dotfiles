@@ -424,6 +424,16 @@ if (Test-Path $nvimDir) {
     Backup-AndLink -Source $nvimDir -Destination $nvimConfigDir -IsDirectory
 }
 
+# Herdr app: link only personal files; shipped layouts, mods and app state stay
+# under Herdr's control.
+$herdrSrc = Join-Path $DotfilesDir "herdr"
+if (Test-Path $herdrSrc) {
+    $herdrDir = if ($env:HERDR_APP_HOME) { $env:HERDR_APP_HOME } else { Join-Path $env:USERPROFILE ".config\herdr-app" }
+    foreach ($herdrFile in @("keys.json", "settings.json", "themes\vesper.json", "layouts\my-main.json")) {
+        Backup-AndLink -Source (Join-Path $herdrSrc $herdrFile) -Destination (Join-Path $herdrDir $herdrFile)
+    }
+}
+
 # AI clients
 if (Test-Path -LiteralPath $AiDir) {
     $claudeDir = Join-Path $env:USERPROFILE ".claude"

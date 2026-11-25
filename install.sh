@@ -306,6 +306,15 @@ if [ -f "$DOTFILES_DIR/ghostty/config.ghostty" ]; then
 	backup_and_link "$DOTFILES_DIR/ghostty/config.ghostty" "$GHOSTTY_DIR/config.ghostty"
 fi
 
+# Herdr app: link only personal files; shipped layouts, mods and app state stay
+# under Herdr's control.
+if [ -d "$DOTFILES_DIR/herdr" ]; then
+	HERDR_DIR="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
+	for herdr_file in keys.json settings.json themes/vesper.json layouts/my-main.json; do
+		backup_and_link "$DOTFILES_DIR/herdr/$herdr_file" "$HERDR_DIR/$herdr_file"
+	done
+fi
+
 # Neovim
 if [ -d "$DOTFILES_DIR/nvim" ]; then
 	backup_and_link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"

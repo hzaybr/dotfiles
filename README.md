@@ -15,6 +15,7 @@ dotfiles/
 │   └── mcp-servers.json # Shared MCP source of truth
 ├── ghostty/
 ├── git/
+├── herdr/               # Herdr app keys, settings, theme and layout
 ├── nvim/
 ├── tmux/
 ├── vim/
@@ -84,7 +85,7 @@ use:
 
 - Zim and Powerlevel10k for the provided Zsh setup
 - TPM for Tmux plugins
-- Ghostty, Neovim, Vim, and Git for their respective configuration
+- Ghostty, Herdr, Neovim, Vim, and Git for their respective configuration
 - Claude Code, Codex CLI, or GitHub Copilot CLI for AI configuration
 - `jq` and `git` for the Claude status line
 - Docker for the GitHub MCP server
