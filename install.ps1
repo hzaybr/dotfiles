@@ -414,7 +414,7 @@ if ($Symlink) {
 # Git
 $gitConfig = Join-Path $DotfilesDir "git\.gitconfig"
 if (Test-Path $gitConfig) {
-    Backup-AndLink -Source $gitConfig -Destination (Join-Path $env:USERPROFILE ".gitconfig")
+    Backup-AndCopy -Source $gitConfig -Destination (Join-Path $env:USERPROFILE ".gitconfig")
 }
 
 # Neovim

@@ -283,7 +283,7 @@ fi
 
 # Git
 if [ -f "$DOTFILES_DIR/git/.gitconfig" ]; then
-	backup_and_link "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
+	backup_and_copy "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
 fi
 
 # Ghostty
