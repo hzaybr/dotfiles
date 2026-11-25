@@ -5,6 +5,26 @@
     "command": "$HOME/.claude/statusline.sh",
     "padding": 0
   },
+  "permissions": {
+    "deny": ["Bash(git push*)"]
+  },
+  "sandbox": {
+    "excludedCommands": [
+      "gh pr view *",
+      "gh pr diff *",
+      "gh pr checks *",
+      "gh pr list *",
+      "gh issue view *",
+      "gh run view *",
+      "git fetch *",
+      "git pull *",
+      "git push *",
+      "git clone *",
+      "git ls-remote *",
+      "git remote update *",
+      "git submodule *"
+    ]
+  },
   "theme": "dark-daltonized",
   "editorMode": "vim"
 }
