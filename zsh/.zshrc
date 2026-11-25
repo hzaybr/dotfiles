@@ -126,7 +126,6 @@ source ${ZIM_HOME}/init.zsh
 # zsh-history-substring-search
 #
 #alias
-cd() { builtin cd "$@"; ls; }
 alias cd..='cd ../'                         # Go back 1 directory level (for fast typers)
 alias ..='cd ../'                           # Go back 1 directory level
 alias ...='cd ../../'                       # Go back 2 directory levels
