@@ -7,7 +7,8 @@ clients.
 
 ```text
 dotfiles/
-├── ai/                  # Claude Code, Codex, and Copilot CLI baselines
+├── ai/                  # Antigravity CLI, Claude Code, Codex, and Copilot CLI baselines
+│   ├── antigravity/     # Antigravity CLI settings and status line
 │   ├── claude/          # Claude settings and status line
 │   ├── codex/           # Codex configuration
 │   ├── skills/          # Shared personal skills
@@ -47,6 +48,8 @@ backs up an existing managed AI path under
 | Repository source | Installed destinations |
 | --- | --- |
 | `ai/instructions.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.copilot/copilot-instructions.md` |
+| `ai/antigravity/settings.json` | `~/.gemini/antigravity-cli/settings.json` |
+| `ai/antigravity/statusline.sh` | `~/.gemini/antigravity-cli/statusline.sh` |
 | `ai/claude/settings.json` | `~/.claude/settings.json` |
 | `ai/claude/statusline.sh` | `~/.claude/statusline.sh` |
 | `ai/codex/config.toml` | `~/.codex/config.toml` |
@@ -74,7 +77,7 @@ use:
 - Zim and Powerlevel10k for the provided Zsh setup
 - TPM for Tmux plugins
 - Ghostty, Herdr, Neovim, Vim, and Git for their respective configuration
-- Claude Code, Codex CLI, or GitHub Copilot CLI for AI configuration
-- `jq` and `git` for the Claude status line
+- Antigravity CLI, Claude Code, Codex CLI, or GitHub Copilot CLI for AI configuration
+- `jq` and `git` for the Antigravity and Claude status lines
 - Docker for the GitHub MCP server
 - Node.js and `npx` for the Playwright MCP server

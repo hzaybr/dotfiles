@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "editorMode": "vim",
+  "vimInsertFirst": true,
+  "enableTerminalSandbox": true,
+  "notifications": true,
+  "showFeedbackSurvey": false,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true,
+    "padding": 0,
+    "stack_with_default": false
+  }
+}

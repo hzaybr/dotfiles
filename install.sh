@@ -322,6 +322,7 @@ fi
 
 # AI clients
 if [ -d "$AI_DIR" ]; then
+	ANTIGRAVITY_DIR="$HOME/.gemini/antigravity-cli"
 	CLAUDE_DIR="$HOME/.claude"
 	CODEX_DIR="$HOME/.codex"
 	COPILOT_DIR="$HOME/.copilot"
@@ -333,6 +334,14 @@ if [ -d "$AI_DIR" ]; then
 		backup_and_copy "$INSTRUCTIONS_SOURCE" "$CLAUDE_DIR/CLAUDE.md"
 		backup_and_copy "$INSTRUCTIONS_SOURCE" "$CODEX_DIR/AGENTS.md"
 		backup_and_copy "$INSTRUCTIONS_SOURCE" "$COPILOT_DIR/copilot-instructions.md"
+	fi
+
+	# Antigravity CLI
+	if [ -f "$AI_DIR/antigravity/settings.json" ]; then
+		backup_and_copy "$AI_DIR/antigravity/settings.json" "$ANTIGRAVITY_DIR/settings.json"
+	fi
+	if [ -f "$AI_DIR/antigravity/statusline.sh" ]; then
+		backup_and_copy "$AI_DIR/antigravity/statusline.sh" "$ANTIGRAVITY_DIR/statusline.sh"
 	fi
 
 	# Claude Code
