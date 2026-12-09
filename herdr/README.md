@@ -14,9 +14,6 @@ Personal configuration for the [Herdr](https://herdr.dev) desktop app.
 ./install.sh
 ```
 
-On Windows, `install.ps1` copies the files by default, or links them with
-`-Symlink`.
-
 ## Files
 
 | File | What it configures |

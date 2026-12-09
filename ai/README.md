@@ -8,12 +8,12 @@ CLI.
 - `instructions.md` contains the shared global instructions.
 - `mcp-servers.json` is the source of truth for shared MCP servers.
 - `skills/` contains reusable workflows shared across supported clients.
-- `claude/` contains Claude Code settings and status-line scripts.
+- `claude/` contains Claude Code settings and status-line script.
 - `codex/config.toml` contains portable Codex defaults.
 
 ## Installation Model
 
-The root install scripts copy or generate AI client files under each user's
+The root install script copies or generates AI client files under each user's
 configuration directory. AI configuration is never symlinked because clients
 may update their settings at runtime.
 
@@ -35,9 +35,7 @@ Do not store raw secrets in this repository.
 
 ## Dependencies
 
-- `git` and `jq` are required by the status-line scripts.
-- PowerShell 5.1 or newer is required for the native Windows status line.
-- Git Bash is required only for the optional Windows Bash status line.
+- `git` and `jq` are required by the status-line script.
 - Node.js and `npx` are required for the Playwright MCP server.
 
 Only install dependencies for the clients and MCP servers you use.

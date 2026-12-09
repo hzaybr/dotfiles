@@ -8,7 +8,7 @@ clients.
 ```text
 dotfiles/
 ├── ai/                  # Claude Code, Codex, and Copilot CLI baselines
-│   ├── claude/          # Claude settings and status lines
+│   ├── claude/          # Claude settings and status line
 │   ├── codex/           # Codex configuration
 │   ├── skills/          # Shared personal skills
 │   ├── instructions.md  # Shared global instructions
@@ -20,8 +20,7 @@ dotfiles/
 ├── tmux/
 ├── vim/
 ├── zsh/
-├── install.sh           # macOS and Linux installer
-└── install.ps1          # Windows installer
+└── install.sh           # macOS and Linux installer
 ```
 
 See [`ai/README.md`](ai/README.md) for the AI-specific structure and
@@ -31,8 +30,6 @@ dependencies.
 
 Clone the repository anywhere, then run the installer from its root.
 
-### macOS and Linux
-
 ```bash
 ./install.sh
 ```
@@ -40,27 +37,18 @@ Clone the repository anywhere, then run the installer from its root.
 Static shell, terminal, Git, and editor configuration is installed with
 symbolic links.
 
-### Windows
-
-```powershell
-.\install.ps1
-```
-
-Windows uses copies by default. Pass `-Symlink` to link non-AI configuration
-when symbolic-link support is available.
-
 ### AI configuration
 
 AI configuration is always copied, never linked. This prevents client-side
-settings updates from modifying repository files. Re-running an installer
+settings updates from modifying repository files. Re-running the installer
 backs up an existing managed AI path under
 `~/.dotfiles_backup/<timestamp>/` before replacing it.
 
 | Repository source | Installed destinations |
 | --- | --- |
 | `ai/instructions.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.copilot/copilot-instructions.md` |
-| `ai/claude/settings*.json` | `~/.claude/settings.json` |
-| `ai/claude/statusline*` | `~/.claude/statusline*` |
+| `ai/claude/settings.json` | `~/.claude/settings.json` |
+| `ai/claude/statusline.sh` | `~/.claude/statusline.sh` |
 | `ai/codex/config.toml` | `~/.codex/config.toml` |
 | `ai/mcp-servers.json` | `~/.claude.json` and the managed MCP block in `~/.codex/config.toml` |
 
@@ -80,7 +68,7 @@ client environment. Do not store raw secrets in this repository.
 
 ## Dependencies
 
-The installers configure tools but do not install them. Install only what you
+The installer configures tools but does not install them. Install only what you
 use:
 
 - Zim and Powerlevel10k for the provided Zsh setup
@@ -90,5 +78,3 @@ use:
 - `jq` and `git` for the Claude status line
 - Docker for the GitHub MCP server
 - Node.js and `npx` for the Playwright MCP server
-- PowerShell 5.1 or newer for the native Windows Claude status line
-- Git Bash only when using the optional Windows Bash status line
