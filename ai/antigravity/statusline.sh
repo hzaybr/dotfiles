@@ -104,16 +104,20 @@ visible_length() {
   print -r -- ${#stripped}
 }
 
-# Hide the hostname on machines that export STATUSLINE_HIDE_HOST=1.
-HOST_NAME="󰣙 $(hostname -s)"
+# Hide the user@host on machines that export STATUSLINE_HIDE_HOST=1.
+USER_NAME="${USER:-$(whoami)}"
+HOST_NAME="$(hostname -s)"
 if [[ $STATUSLINE_HIDE_HOST == (1|true|yes) ]]; then
-  HOST_PART=""
+  RIGHT_PLAIN=""
 else
-  HOST_PART="%F{15}%B$(escape_prompt "${HOST_NAME:u}")%f%b "
+  RIGHT_PLAIN="%F{15}%B󰣙 $(escape_prompt "${USER_NAME:l}")@$(escape_prompt "${HOST_NAME:u}")%f%b"
 fi
+RIGHT_LEN=$(visible_length "$RIGHT_PLAIN")
 
-# Truncate the directory (keeping its tail) when the line would not fit.
-FIXED_LEN=$(( $(visible_length "$HOST_PART") + $(visible_length "$GIT_PART") ))
+# Truncate the directory (keeping its tail) when the whole line would not fit.
+# Keep at least 1 space between the left and right parts when hostname is shown.
+FIXED_LEN=$(visible_length "$GIT_PART")
+(( RIGHT_LEN > 0 )) && FIXED_LEN=$((FIXED_LEN + RIGHT_LEN + 1))
 DIR_BUDGET=$((LINE_WIDTH - FIXED_LEN))
 if [ -n "$SHORT_DIR" ] && (( ${#SHORT_DIR} > DIR_BUDGET )); then
   if (( DIR_BUDGET > 1 )); then
@@ -124,5 +128,12 @@ if [ -n "$SHORT_DIR" ] && (( ${#SHORT_DIR} > DIR_BUDGET )); then
   fi
 fi
 
-LEFT_PLAIN="${HOST_PART}%F{blue}$(escape_prompt "$SHORT_DIR")%f${GIT_PART}"
-print -P -- "${LEFT_PLAIN}"
+LEFT_PLAIN="%F{blue}$(escape_prompt "$SHORT_DIR")%f${GIT_PART}"
+if (( RIGHT_LEN > 0 )); then
+  LEFT_LEN=$(visible_length "$LEFT_PLAIN")
+  SPACING=$((LINE_WIDTH - LEFT_LEN - RIGHT_LEN))
+  (( SPACING < 1 )) && SPACING=1
+  print -P -- "${LEFT_PLAIN}$(printf '%*s' $SPACING)${RIGHT_PLAIN}"
+else
+  print -P -- "${LEFT_PLAIN}"
+fi
